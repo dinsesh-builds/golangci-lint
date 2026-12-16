@@ -1,6 +1,9 @@
 package config
 
-import "strings"
+import (
+	"path/filepath"
+	"strings"
+)
 
 const (
 	// placeholderBasePath used inside linters to evaluate relative paths.
@@ -12,7 +15,7 @@ const (
 
 func NewPlaceholderReplacer(cfg *Config) *strings.Replacer {
 	return strings.NewReplacer(
-		placeholderBasePath, cfg.GetBasePath(),
-		placeholderConfigPath, cfg.GetConfigDir(),
+		placeholderBasePath, filepath.ToSlash(cfg.GetBasePath()),
+		placeholderConfigPath, filepath.ToSlash(cfg.GetConfigDir()),
 	)
 }
